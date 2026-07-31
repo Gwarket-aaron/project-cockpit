@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.zip
+*.sha256
+project-cockpit-*.json
+.playwright-cli/
+output/

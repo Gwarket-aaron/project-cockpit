@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Project Cockpit — 一個只在本機運作的多專案工作台。"
+    />
+    <title>Project Cockpit</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Project Cockpit 首頁">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>Project Cockpit</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="主要導覽">
+          <button class="nav-item active" data-view="projects" type="button">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            大專案
+          </button>
+          <button class="nav-item" data-view="todos" type="button">
+            <span class="nav-icon" aria-hidden="true">✓</span>
+            日常待辦
+          </button>
+          <button class="nav-item" data-view="resolved" type="button">
+            <span class="nav-icon" aria-hidden="true">↳</span>
+            已解決
+          </button>
+        </nav>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">篩選</p>
+          <div id="filter-list" class="filter-list"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <p>資料只保存在這台裝置</p>
+          <p>v1.0.0</p>
+          <button id="reset-data" class="text-button" type="button">重設示範資料</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WORKSPACE</p>
+            <h1 id="page-title">大專案</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="export-data" class="button button-secondary" type="button">
+              匯出
+            </button>
+            <button id="import-trigger" class="button button-secondary" type="button">匯入</button>
+            <input id="import-data" type="file" accept="application/json" hidden />
+            <button id="open-create" class="button button-primary" type="button">
+              ＋ 新增專案
+            </button>
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="工作區摘要">
+          <article class="metric-card">
+            <span>進行中</span>
+            <strong id="metric-active">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>需要處理</span>
+            <strong id="metric-attention">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>本週到期</span>
+            <strong id="metric-due">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>平均進度</span>
+            <strong id="metric-progress">0%</strong>
+          </article>
+        </section>
+
+        <section id="workspace" class="workspace"></section>
+      </main>
+    </div>
+
+    <dialog id="project-dialog" class="dialog">
+      <form id="project-form" method="dialog">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">NEW PROJECT</p>
+            <h2>建立專案</h2>
+          </div>
+          <button id="close-dialog" class="icon-button" type="button" aria-label="關閉">×</button>
+        </div>
+
+        <label>
+          專案名稱
+          <input name="name" required maxlength="60" placeholder="例如：產品網站改版" />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            專案類型
+            <select name="type">
+              <option value="Build">Build</option>
+              <option value="Research">Research</option>
+              <option value="Operations">Operations</option>
+            </select>
+          </label>
+          <label>
+            目前階段
+            <select name="phase">
+              <option value="define">定義</option>
+              <option value="plan">規劃</option>
+              <option value="execute">執行</option>
+              <option value="close">收尾</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          目標日期
+          <input name="dueDate" type="date" required />
+        </label>
+
+        <div class="dialog-actions">
+          <button id="cancel-create" class="button button-secondary" type="button">取消</button>
+          <button class="button button-primary" type="submit">建立專案</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
