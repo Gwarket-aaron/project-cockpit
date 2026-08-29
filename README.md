@@ -9,6 +9,16 @@
 
 Current release: `v1.0.0`
 
+## 快速檢視
+
+| 時間 | 建議操作 | 可以確認什麼 |
+| --- | --- | --- |
+| 30 秒 | 閱讀下方「目前功能」與「資料邊界」 | 產品解決的問題、刻意不做的範圍 |
+| 2 分鐘 | 下載 [latest release](https://github.com/Gwarket-aaron/project-cockpit/releases/latest)，開啟 `index.html` | 不需帳號或安裝即可操作的完整本機流程 |
+| 5 分鐘 | 查看 [VALIDATION.md](VALIDATION.md) 與上方通過的檢查徽章 | 自動檢查、手動驗收與尚未宣稱的證據 |
+
+面試官或第一次造訪的使用者，可以依序檢查：新增專案 → 更新階段與下一步 → 匯出 JSON 備份。
+
 ## 使用方式
 
 最簡單的方式是雙擊 `start.cmd`，也可以直接開啟 `index.html`。
