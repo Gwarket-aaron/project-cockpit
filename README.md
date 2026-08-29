@@ -1,5 +1,8 @@
 # Project Cockpit
 
+[![Package validation](https://github.com/Gwarket-aaron/project-cockpit/actions/workflows/validate.yml/badge.svg)](https://github.com/Gwarket-aaron/project-cockpit/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/Gwarket-aaron/project-cockpit)](https://github.com/Gwarket-aaron/project-cockpit/releases/latest)
+
 一個只在瀏覽器本機運作的多專案工作台。它保存每個專案的目前階段、狀況、問題與下一步，讓你在工作中斷後快速接回脈絡。
 
 沒有帳號、後端、資料庫、追蹤程式或線上服務。所有示範內容均為合成資料。

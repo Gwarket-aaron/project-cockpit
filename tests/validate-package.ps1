@@ -39,7 +39,19 @@ $publicFiles = Get-ChildItem -LiteralPath $packageRoot -Recurse -File |
 $contentFiles = $publicFiles |
   Where-Object { $_.FullName -notmatch '[\\/]tests[\\/]' }
 $privatePattern = 'C:\\Users\\|knowledge-vault|Gwarket'
-$privateHits = $contentFiles | Select-String -Pattern $privatePattern -Encoding utf8
+$publicRepositoryUrls = @(
+  'https://github.com/Gwarket-aaron/project-cockpit/actions/workflows/validate.yml',
+  'https://github.com/Gwarket-aaron/project-cockpit/releases/latest',
+  'https://img.shields.io/github/v/release/Gwarket-aaron/project-cockpit'
+)
+$privateHits = $contentFiles | Select-String -Pattern $privatePattern -Encoding utf8 |
+  Where-Object {
+    $sanitizedLine = $_.Line
+    foreach ($publicUrl in $publicRepositoryUrls) {
+      $sanitizedLine = $sanitizedLine.Replace($publicUrl, '')
+    }
+    $sanitizedLine -match $privatePattern
+  }
 if ($privateHits) {
   $privateHits | ForEach-Object { Write-Error "$($_.Path):$($_.LineNumber): private source term found" }
   throw 'Private source terms were found in the public package.'
